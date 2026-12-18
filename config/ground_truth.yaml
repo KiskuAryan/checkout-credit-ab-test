@@ -1,0 +1,50 @@
+# ANSWER KEY for the synthetic data generator.
+# The analysis must NEVER read this file. Only src/generate_data.py and the
+# ground-truth recovery tests in tests/ may use it.
+
+seed: 42
+n_users_target: 42000
+
+segments:
+  new_user_share: 0.30
+  platform_share: {ios: 0.40, android: 0.60}
+  country_share: {MY: 0.50, SG: 0.20, ID: 0.30}
+
+conversion:
+  control:
+    new_user: 0.10
+    returning_user: 0.1286         # gives ~12.0% overall
+  treatment_relative_lift:
+    new_user: 0.22                 # biggest lift comes from new users...
+    returning_user: 0.10           # smaller but still real (z~3.2 at this size)
+
+pay_in_3:
+  uptake_among_treatment_purchasers:
+    new_user: 0.40
+    returning_user: 0.25
+  late_repayment_rate:
+    new_user: 0.10                 # ...and they are also the risky ones
+    returning_user: 0.025          # overall ~5.3%: fails the 5% ceiling, returning passes
+
+order_value:                       # lognormal, in MYR
+  control_mean: 85.0
+  treatment_relative_lift: 0.04
+  sigma: 0.6
+
+refund_rate: 0.03                  # same in both arms
+
+second_order_prob: 0.15            # some purchasers order again 1-20 days later
+repayment:
+  instalment_due_days: [0, 14, 28]  # instalment 1 paid at checkout
+  observation_days_after_test: 30   # data snapshot = test end + 30 days
+
+data_bug:
+  description: "Android app version 4.12.0 never logs checkout_view events for treatment users"
+  app_version: "4.12.0"
+  days_from_start: [9, 10, 11, 12] # Wed 14 - Sat 17 Jan (0-indexed); hotfix 4.12.1 after
+  share_of_android_on_bug_days: 0.90   # sized to stand well above random split noise (~200 users)
+  affected_variant: "treatment"
+
+noise:
+  duplicate_event_rate: 0.01
+  test_accounts: 25

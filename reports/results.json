@@ -1,0 +1,367 @@
+{
+  "split": {
+    "assigned": {
+      "counts": {
+        "control": 20748,
+        "treatment": 21214
+      },
+      "expected": {
+        "control": 20981.0,
+        "treatment": 20981.0
+      },
+      "chi2": 5.17506315237596,
+      "p_value": 0.022913338622745274
+    },
+    "viewed_checkout": {
+      "counts": {
+        "control": 20748,
+        "treatment": 19612
+      },
+      "expected": {
+        "control": 20180.0,
+        "treatment": 20180.0
+      },
+      "chi2": 31.974628344895937,
+      "p_value": 1.5619940311236047e-08
+    },
+    "analysed": {
+      "counts": {
+        "control": 19081,
+        "treatment": 19612
+      },
+      "expected": {
+        "control": 19346.5,
+        "treatment": 19346.5
+      },
+      "chi2": 7.287132039386969,
+      "p_value": 0.006945025832838814
+    },
+    "threshold": 0.001,
+    "passed": true
+  },
+  "balance": {
+    "pre_period_spend": {
+      "control": 173.98172003563755,
+      "treatment": 174.85665153987355,
+      "p_value": 0.7336137590316592
+    },
+    "new_user_share": {
+      "control": 0.29993186939887845,
+      "treatment": 0.2979298388741587,
+      "p_value": 0.6671326362022951
+    },
+    "android_share": {
+      "control": 0.5686284785912687,
+      "treatment": 0.5630736283907811,
+      "p_value": 0.27039417391310105
+    }
+  },
+  "primary": {
+    "control": 0.12321157172055971,
+    "treatment": 0.13986334897001837,
+    "n_control": 19081,
+    "n_treatment": 19612,
+    "abs_diff": 0.016651777249458655,
+    "abs_ci": [
+      0.00992028988343889,
+      0.02338326461547842
+    ],
+    "p_value": 1.276695278691392e-06,
+    "rel_lift": 0.13514783568563193,
+    "rel_ci": [
+      0.07832501319483098,
+      0.19496496241338535
+    ],
+    "significant": true,
+    "mde_at_achieved_size": 0.07777151487211265
+  },
+  "secondary": {
+    "avg_order_value": {
+      "control": 84.69221395151,
+      "treatment": 90.19493255559605,
+      "abs_diff": 5.502718604086056,
+      "rel_lift": 0.06497313445172903,
+      "welch_ci": [
+        2.3516144762703233,
+        8.653822731901787
+      ],
+      "bootstrap_ci": [
+        2.4261029940796845,
+        8.735428413677546
+      ],
+      "p_value": 0.0006231712075272858
+    },
+    "pay_in_3_uptake": {
+      "rate": 0.2865475756471017,
+      "ci": [
+        0.2699346780593235,
+        0.3037574998275112
+      ],
+      "pay_in_3_users": 786,
+      "purchasers": 2743
+    }
+  },
+  "guardrails": {
+    "late_repayment_rate": {
+      "rate": 0.05725190839694656,
+      "late_users": 45,
+      "pay_in_3_users": 786,
+      "upper_95": 0.07246220038828352,
+      "ceiling": 0.05,
+      "passed": false
+    },
+    "refund_rate": {
+      "control": 0.03172737955346651,
+      "treatment": 0.028733711994654194,
+      "n_control": 2553,
+      "n_treatment": 2993,
+      "abs_diff": -0.0029936675588123143,
+      "abs_ci": [
+        -0.012051511224262283,
+        0.0060641761066376546
+      ],
+      "p_value": 0.5155472829272427,
+      "rel_lift": -0.09435596639071409,
+      "rel_ci": [
+        -0.32830371896260013,
+        0.22107437359241455
+      ],
+      "passed": true,
+      "note": "order-level test; orders cluster within users, so the p-value is slightly optimistic"
+    }
+  },
+  "segments": [
+    {
+      "segment": "country",
+      "value": "ID",
+      "control": 0.12362876545359568,
+      "treatment": 0.13641025641025642,
+      "n_control": 5743,
+      "n_treatment": 5850,
+      "abs_diff": 0.012781490956660743,
+      "abs_ci": [
+        0.0005410958967922899,
+        0.025021886016529195
+      ],
+      "p_value": 0.04081084491916901,
+      "rel_lift": 0.10338605994944028,
+      "rel_ci": [
+        0.004058397944790348,
+        0.212539828144233
+      ],
+      "late_rate": 0.07423580786026202,
+      "late_users": 17,
+      "pay_in_3_users": 229,
+      "late_upper_95": 0.10796824269274972,
+      "late_passed": false,
+      "p_holm": 0.04081084491916901,
+      "significant_holm": true
+    },
+    {
+      "segment": "country",
+      "value": "MY",
+      "control": 0.12219321148825066,
+      "treatment": 0.1399573733888156,
+      "n_control": 9575,
+      "n_treatment": 9853,
+      "abs_diff": 0.01776416190056493,
+      "abs_ci": [
+        0.008279310255487176,
+        0.02724901354564268
+      ],
+      "p_value": 0.0002458731283650499,
+      "rel_lift": 0.14537764974180267,
+      "rel_ci": [
+        0.0651175734206435,
+        0.2316855840758485
+      ],
+      "late_rate": 0.05236907730673317,
+      "late_users": 21,
+      "pay_in_3_users": 401,
+      "late_upper_95": 0.07385103097384602,
+      "late_passed": false,
+      "p_holm": 0.0012293656418252495,
+      "significant_holm": true
+    },
+    {
+      "segment": "country",
+      "value": "SG",
+      "control": 0.12516609088493225,
+      "treatment": 0.1447940649782553,
+      "n_control": 3763,
+      "n_treatment": 3909,
+      "abs_diff": 0.019627974093323064,
+      "abs_ci": [
+        0.0043481901364457835,
+        0.03490775805020034
+      ],
+      "p_value": 0.01194594075665032,
+      "rel_lift": 0.1568154278411351,
+      "rel_ci": [
+        0.03243421625657561,
+        0.2961813092009147
+      ],
+      "late_rate": 0.04487179487179487,
+      "late_users": 7,
+      "pay_in_3_users": 156,
+      "late_upper_95": 0.08075231404449232,
+      "late_passed": false,
+      "p_holm": 0.02389188151330064,
+      "significant_holm": true
+    },
+    {
+      "segment": "platform",
+      "value": "android",
+      "control": 0.12516129032258064,
+      "treatment": 0.13854930725346373,
+      "n_control": 10850,
+      "n_treatment": 11043,
+      "abs_diff": 0.013388016930883095,
+      "abs_ci": [
+        0.004427776037756398,
+        0.022348257824009794
+      ],
+      "p_value": 0.003424562797375276,
+      "rel_lift": 0.10696611465396288,
+      "rel_ci": [
+        0.03409131613663452,
+        0.1849765681913742
+      ],
+      "late_rate": 0.058165548098434,
+      "late_users": 26,
+      "pay_in_3_users": 447,
+      "late_upper_95": 0.07917177198364846,
+      "late_passed": false,
+      "p_holm": 0.013698251189501104,
+      "significant_holm": true
+    },
+    {
+      "segment": "platform",
+      "value": "ios",
+      "control": 0.12064147734175677,
+      "treatment": 0.14155677441941883,
+      "n_control": 8231,
+      "n_treatment": 8569,
+      "abs_diff": 0.020915297077662057,
+      "abs_ci": [
+        0.010717851415848145,
+        0.03111274273947597
+      ],
+      "p_value": 6.006713039072418e-05,
+      "rel_lift": 0.17336738191967416,
+      "rel_ci": [
+        0.08506995657457472,
+        0.2688499986667967
+      ],
+      "late_rate": 0.05604719764011799,
+      "late_users": 19,
+      "pay_in_3_users": 339,
+      "late_upper_95": 0.08032892957369026,
+      "late_passed": false,
+      "p_holm": 0.00042046991273506925,
+      "significant_holm": true
+    },
+    {
+      "segment": "user_type",
+      "value": "new",
+      "control": 0.10431591822470732,
+      "treatment": 0.12099948656512066,
+      "n_control": 5723,
+      "n_treatment": 5843,
+      "abs_diff": 0.016683568340413346,
+      "abs_ci": [
+        0.005166580525994318,
+        0.028200556154832374
+      ],
+      "p_value": 0.0045636390269914555,
+      "rel_lift": 0.15993310152794904,
+      "rel_ci": [
+        0.046761173862786,
+        0.28534075739096343
+      ],
+      "late_rate": 0.11895910780669144,
+      "late_users": 32,
+      "pay_in_3_users": 269,
+      "late_upper_95": 0.15528080978338035,
+      "late_passed": false,
+      "p_holm": 0.013698251189501104,
+      "significant_holm": true
+    },
+    {
+      "segment": "user_type",
+      "value": "returning",
+      "control": 0.1313070818984878,
+      "treatment": 0.14786840002905077,
+      "n_control": 13358,
+      "n_treatment": 13769,
+      "abs_diff": 0.01656131813056297,
+      "abs_ci": [
+        0.008317729368315437,
+        0.0248049068928105
+      ],
+      "p_value": 8.37291055431419e-05,
+      "rel_lift": 0.126126617781106,
+      "rel_ci": [
+        0.061344076219561616,
+        0.1948633696550326
+      ],
+      "late_rate": 0.025145067698259187,
+      "late_users": 13,
+      "pay_in_3_users": 517,
+      "late_upper_95": 0.03918097150223672,
+      "late_passed": true,
+      "p_holm": 0.0005023746332588515,
+      "significant_holm": true
+    }
+  ],
+  "decision": {
+    "decision": "ship_to_segment",
+    "segments": [
+      "user_type=returning"
+    ],
+    "reason": "conversion up, late-repayment guardrail fails overall but passes (with a significant lift) in these planned segments"
+  },
+  "data_quality": {
+    "duplicate_events_removed": 669,
+    "test_accounts_removed": 25,
+    "assigned_but_no_checkout_view": 1602,
+    "users_removed_by_exclusions": 1667,
+    "orders_after_test_window": 317
+  },
+  "sensitivity": {
+    "exclusions": {
+      "assignment_dates": [
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-16",
+        "2026-01-17"
+      ],
+      "app_versions": []
+    },
+    "main": {
+      "users": 38693,
+      "rel_lift": 0.13514783568563193,
+      "p_value": 1.276695278691392e-06,
+      "late_rate": 0.05725190839694656,
+      "decision": "ship_to_segment"
+    },
+    "alternative": {
+      "users": 35900,
+      "rel_lift": 0.11817912658781737,
+      "p_value": 4.215724856701863e-05,
+      "late_rate": 0.05898876404494382,
+      "decision": "ship_to_segment"
+    },
+    "same_decision": true
+  },
+  "meta": {
+    "experiment_id": "EXP-001-pay-in-3-checkout",
+    "exclusions": {
+      "assignment_dates": [],
+      "app_versions": [
+        "4.12.0"
+      ]
+    },
+    "generated_at": "2026-12-18T12:10:18+00:00"
+  }
+}

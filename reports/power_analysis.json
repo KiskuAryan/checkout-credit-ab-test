@@ -1,0 +1,14 @@
+{
+  "baseline_conversion": 0.12,
+  "target_conversion": 0.1296,
+  "mde_relative": 0.08,
+  "alpha": 0.05,
+  "power": 0.8,
+  "required_users_per_arm": 18604,
+  "required_users_total": 37208,
+  "users_per_day": 1500,
+  "min_days_needed": 25,
+  "planned_days": 28,
+  "planned_users_total": 42000,
+  "mde_at_planned_size": 0.0752
+}

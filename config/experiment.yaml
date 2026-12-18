@@ -1,0 +1,59 @@
+# Experiment configuration. The analysis code reads ONLY this file.
+# Change product / currency / market here to re-skin the project.
+
+product:
+  name: "Kopi Pay"                 # fictional mobile wallet
+  feature: "Pay in 3"              # change being tested
+  currency: "MYR"
+  markets: ["MY", "SG", "ID"]
+
+experiment:
+  id: "EXP-001-pay-in-3-checkout"
+  start_date: "2026-01-05"
+  duration_days: 28
+  variants: ["control", "treatment"]
+  allocation: [0.5, 0.5]
+  unit: "user"                     # randomised per user, not per session
+  expected_eligible_users_per_day: 1500   # users reaching checkout for the first time
+
+design:
+  alpha: 0.05                      # two-sided
+  power: 0.80
+  baseline_conversion: 0.12        # from the 8 weeks before the test
+  mde_relative: 0.08               # smallest lift worth shipping: +8% relative
+
+metrics:
+  primary:
+    name: checkout_conversion
+    definition: "users with >=1 purchase / users who viewed checkout"
+  secondary:
+    - name: average_order_value
+      definition: "mean order amount among purchasers"
+    - name: pay_in_3_uptake
+      definition: "treatment purchasers who used Pay in 3 / treatment purchasers"
+  guardrails:
+    - name: late_repayment_rate
+      definition: "Pay in 3 users with >=1 instalment due within 30 days of their first Pay in 3 order and unpaid at data snapshot / Pay in 3 users"
+      snapshot: "test end + 30 days (instalments not yet due are NOT missed)"
+      ceiling: 0.05                # risk team limit
+      rule: "upper bound of one-sided 95% Wilson interval must be < ceiling"
+    - name: refund_rate
+      definition: "refunded orders / orders"
+      rule: "treatment not significantly higher than control (alpha 0.05)"
+
+checks:
+  srm_p_threshold: 0.001           # sample ratio mismatch alarm
+  segments: ["is_new_user", "platform", "country"]
+  multiple_testing: "holm"
+
+analysis:
+  snapshot_days_after_test: 30     # repayments observed until test end + 30 days
+  test_account_email_pattern: "%.test"
+  exclusions:
+    # Users assigned on these dates are dropped from BOTH arms.
+    # Only filled via a dated amendment in docs/01_preregistration.md.
+    assignment_dates: []
+    app_versions: ["4.12.0"]       # Amendment 1 (2026-12-18): checkout_view not logged for treatment
+  sensitivity_exclusions:          # alternative exclusion, must give the same decision
+    assignment_dates: ["2026-01-14", "2026-01-15", "2026-01-16", "2026-01-17"]
+    app_versions: []
